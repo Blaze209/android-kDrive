@@ -127,7 +127,7 @@
         <!-- This Activity is meant to be opened by everyone and don't need any permission protection-->
         <activity
             android:name=".ui.fileList.preview.PreviewPDFActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/kDrivePdfViewer">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
