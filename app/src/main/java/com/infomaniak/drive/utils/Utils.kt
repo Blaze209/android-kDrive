@@ -396,6 +396,19 @@ object Utils {
         }.create()
     }
 
+    fun isUriTrusted(context: Context, uri: Uri): Boolean {
+        if (uri.scheme != "content") return true
+
+        val trustedAuthorities = setOf(
+            "com.android.externalstorage.documents",
+            "com.android.providers.downloads.documents",
+            "com.android.providers.media.documents",
+            context.getString(R.string.FILE_AUTHORITY),
+            context.getString(R.string.CLOUD_STORAGE_AUTHORITY)
+        )
+        val authority = uri.authority ?: return false
+        return authority in trustedAuthorities || authority.startsWith("com.infomaniak")
+    }
 
     enum class Shortcuts(val id: String) {
         UPLOAD("upload"),

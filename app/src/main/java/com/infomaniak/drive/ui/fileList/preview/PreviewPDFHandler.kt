@@ -67,6 +67,10 @@ class PreviewPDFHandler(
     fun isExternalFile() = externalFileUri != null
 
     private fun getFileForPrint(context: Context, uri: Uri, onError: () -> Unit): IOFile? {
+        if (!Utils.isUriTrusted(context, uri)) {
+            SentryLog.w(TAG, "Blocked untrusted URI authority: ${uri.authority}")
+            return null
+        }
         return runCatching {
             IOFile(context.uploadFolder, uri.hashCode().toString()).apply {
                 if (exists()) delete()

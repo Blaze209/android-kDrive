@@ -510,6 +510,10 @@ class SaveExternalFilesActivity : BaseActivity() {
     private fun getOutputFile(fileName: String) = IOFile(sharedFolder, fileName).also { if (it.exists()) it.delete() }
 
     private fun store(uri: Uri, fileName: String?, userId: Int, driveId: Int, folderId: Int): Boolean {
+        if (!Utils.isUriTrusted(this, uri)) {
+            Sentry.captureMessage("Blocked untrusted URI authority in SaveExternalFilesActivity: ${uri.authority}")
+            return false
+        }
         contentResolver.query(uri, null, null, null, null)?.use { cursor ->
             if (cursor.moveToFirst()) {
                 val fallbackDate = getLastModifiedDateFromIntent()
